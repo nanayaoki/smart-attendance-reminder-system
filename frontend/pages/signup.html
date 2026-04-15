@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AcademicFlow | Sign Up</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script defer src="/js/app.js"></script>
+  </head>
+  <body data-page="signup" class="auth-page">
+    <header class="topbar">
+      <div class="container nav">
+        <div class="brand">AcademicFlow</div>
+        <nav class="nav-links">
+          <a class="nav-link" href="/">Home</a>
+          <a class="nav-link" href="/login">Login</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="auth-main">
+      <section class="card auth-card">
+        <h2>Student Sign Up</h2>
+        <p class="muted">Fill your academic details to create a student account.</p>
+        <form id="signupForm" class="form-grid signup-form">
+          <label>
+            Name
+            <input type="text" name="name" placeholder="Enter full name" required />
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" placeholder="name@example.com" required />
+          </label>
+          <label>
+            Mobile Number
+            <input type="text" name="phone" placeholder="+91XXXXXXXXXX" required />
+          </label>
+          <label>
+            Password
+            <input type="password" name="password" placeholder="Create password" required />
+          </label>
+          <label class="span-12">
+            Course
+            <select name="course" required>
+              <option value="">Select Course</option>
+              <option value="computer engineering">Computer Engineering</option>
+              <option value="information technology">Information Technology</option>
+              <option value="electrical engineering">Electrical Engineering</option>
+              <option value="electronics">Electronics and Telecommunications</option>
+              <option value="artificial intelligence">Artificial Intelligence and Data Science</option>
+              <option value="instrumentation">Instrumentation Engineering</option>
+            </select>
+          </label>
+          <label>
+            Division
+            <input type="text" name="division" maxlength="20" placeholder="A" required />
+          </label>
+          <label>
+            Roll No
+            <input type="text" name="roll_no" maxlength="30" placeholder="e.g. 23" required />
+          </label>
+          <label>
+            Year
+            <input type="number" name="year" min="1" max="5" required />
+          </label>
+          <label>
+            Semester
+            <input type="number" name="semester" min="1" max="10" required />
+          </label>
+          <div class="actions span-12">
+            <button class="btn" type="submit">Create Account</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

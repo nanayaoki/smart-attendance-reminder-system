@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AcademicFlow | CGPA Goal Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script defer src="/js/app.js"></script>
+  </head>
+  <body data-page="cgpa">
+    <header class="topbar">
+      <div class="container nav">
+        <div class="brand">CGPA Goal Calculator</div>
+        <nav class="nav-links">
+          <a class="nav-link" href="/student-dashboard">Dashboard</a>
+          <a class="nav-link" href="/student-profile">Profile</a>
+          <button class="btn danger" data-action="logout">Logout</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="grid">
+        <article class="card span-6">
+          <h3>Calculate Required CGPA</h3>
+          <form id="cgpaForm" class="form-grid">
+            <label>Current CGPA<input type="number" step="0.01" name="currentCgpa" required /></label>
+            <label>Target CGPA<input type="number" step="0.01" name="targetCgpa" required /></label>
+            <label>Current Semester<input type="number" name="currentSemester" required /></label>
+            <label>Total Semesters<input type="number" name="totalSemesters" value="8" required /></label>
+            <div class="actions span-12"><button class="btn" type="submit">Calculate</button></div>
+          </form>
+        </article>
+
+        <article class="card span-6">
+          <h3>Result</h3>
+          <div id="cgpaResult" class="muted">Enter values and click calculate.</div>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AcademicFlow | Attendance Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script defer src="/js/app.js"></script>
+  </head>
+  <body data-page="attendance">
+    <header class="topbar">
+      <div class="container nav">
+        <div class="brand">Attendance Management</div>
+        <nav class="nav-links">
+          <a class="nav-link" href="/teacher-dashboard">Teacher Dashboard</a>
+          <button class="btn danger" data-action="logout">Logout</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="grid">
+        <article class="card span-12">
+          <h3>Load Student List</h3>
+          <form id="attendanceQueryForm" class="form-grid">
+            <label>
+              Subject Name
+              <select id="subjectId" required>
+                <option value="">Select Subject</option>
+              </select>
+            </label>
+            <label>
+              Date
+              <input id="attendanceDate" type="date" required />
+            </label>
+            <div class="actions span-12">
+              <button class="btn" type="submit">Load</button>
+              <button class="btn secondary" id="saveAttendanceBtn" type="button">Save Attendance</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="card span-12">
+          <h3>Mark Daily Attendance</h3>
+          <p class="muted" id="attendanceMeta"></p>
+          <table>
+            <thead><tr><th>Name</th><th>Email</th><th>Status</th></tr></thead>
+            <tbody id="attendanceRows"></tbody>
+          </table>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

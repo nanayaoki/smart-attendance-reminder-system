@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AcademicFlow | Student Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script defer src="/js/app.js"></script>
+  </head>
+  <body data-page="student">
+    <header class="topbar">
+      <div class="container nav">
+        <div class="brand">Student Dashboard</div>
+        <nav class="nav-links">
+          <a class="nav-link" href="/student-profile">Profile</a>
+          <a class="nav-link" href="/cgpa-calculator">CGPA Calculator</a>
+          <button class="btn danger" data-action="logout">Logout</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="grid">
+        <article class="card span-4">
+          <h3 id="studentName">Student</h3>
+          <div id="studentProfile"></div>
+        </article>
+
+        <article class="card span-8">
+          <h3>Overall Attendance</h3>
+          <p><strong id="overallAttendance">0%</strong></p>
+          <div class="progress"><span id="overallBar" style="width: 0%"></span></div>
+          <p class="muted">Overall percentage is based on attended lectures out of completed lectures.</p>
+        </article>
+
+        <section class="card span-8">
+          <h3>Subject-wise Attendance Progress</h3>
+          <p class="muted">Select a subject to view detailed attendance analysis and risk prediction.</p>
+          <label>
+            Subject
+            <select id="subjectSelector" required>
+              <option value="">Choose a subject...</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="card span-6">
+          <h3>Leaderboard</h3>
+          <table>
+            <thead><tr><th>Rank</th><th>Name</th><th>Attendance</th></tr></thead>
+            <tbody id="leaderboardRows"></tbody>
+          </table>
+        </section>
+
+        <section class="card span-6">
+          <h3>Color-Coded Attendance Calendar</h3>
+          <p class="muted">Recent attendance days (scroll for older dates).</p>
+          <div id="calendarGrid" class="calendar-scroll"></div>
+        </section>
+
+        <section class="card span-6">
+          <h3>Smart Reminders</h3>
+          <ul id="smartReminders"></ul>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

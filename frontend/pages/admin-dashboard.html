@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AcademicFlow | Admin Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script defer src="/js/app.js"></script>
+  </head>
+  <body data-page="admin" class="admin-page">
+    <header class="topbar">
+      <div class="container nav">
+        <div class="brand">Admin Dashboard</div>
+        <nav class="nav-links">
+          <span class="nav-link" data-user-name></span>
+          <button class="btn danger" data-action="logout">Logout</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container admin-shell">
+      <section class="grid admin-grid">
+        <section class="card span-12 admin-intro">
+          <div>
+            <h2>Administration Control Center</h2>
+            <p class="muted">Manage students, teachers, subjects, and institutional records from one dashboard.</p>
+          </div>
+          <div class="admin-intro-chip">Realtime Academic Operations</div>
+        </section>
+
+        <article class="card span-4 kpi kpi-card">
+          <span class="muted">Students</span>
+          <strong id="studentCount">0</strong>
+          <small class="muted">Total student records</small>
+        </article>
+        <article class="card span-4 kpi kpi-card">
+          <span class="muted">Teachers</span>
+          <strong id="teacherCount">0</strong>
+          <small class="muted">Active faculty members</small>
+        </article>
+        <article class="card span-4 kpi kpi-card">
+          <span class="muted">Subjects</span>
+          <strong id="subjectCount">0</strong>
+          <small class="muted">Subjects in system</small>
+        </article>
+
+        <section class="card span-12 form-card management-card">
+          <h3>Student Management</h3>
+          <p class="muted">Manage student account, course, and class details.</p>
+          <form id="studentForm" class="form-grid management-grid">
+            <label>Name<input type="text" name="name" required /></label>
+            <label>Email<input type="email" name="email" required /></label>
+            <label>Phone<input type="text" name="phone" required /></label>
+            <label>Password<input type="password" name="password" /></label>
+            <label>
+              Course
+              <select name="course" required>
+                <option value="">Select Course</option>
+                <option value="computer engineering">Computer Engineering</option>
+                <option value="information technology">Information Technology</option>
+                <option value="electrical engineering">Electrical Engineering</option>
+                <option value="electronics">Electronics</option>
+                <option value="artificial intelligence">Artificial Intelligence</option>
+                <option value="instrumentation">Instrumentation</option>
+              </select>
+            </label>
+            <label>Division<input type="text" name="division" maxlength="20" required /></label>
+            <label>Roll No<input type="text" name="roll_no" maxlength="30" required /></label>
+            <label>Year<input type="number" name="year" required /></label>
+            <label>Semester<input type="number" name="semester" required /></label>
+            <div class="actions span-12 form-actions">
+              <button class="btn" type="submit">Save Student</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card span-12 form-card management-card">
+          <h3>Teacher Management</h3>
+          <p class="muted">Create faculty logins and maintain assigned subjects.</p>
+          <form id="teacherForm" class="form-grid management-grid">
+            <label>Name<input type="text" name="name" required /></label>
+            <label>Email<input type="email" name="email" required /></label>
+            <label>Phone<input type="text" name="phone" required /></label>
+            <label>Password<input type="password" name="password" /></label>
+            <label class="span-12">Subject Assigned<input type="text" name="subject_assigned" required /></label>
+            <div class="actions span-12 form-actions">
+              <button class="btn" type="submit">Save Teacher</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card span-12 form-card">
+          <h3>Subject Management</h3>
+          <p class="muted">Add a new subject and map it to a teacher.</p>
+          <form id="subjectForm" class="form-grid">
+            <label>Subject Name<input type="text" name="subject_name" required /></label>
+            <label>Teacher<select id="teacherSelect" name="teacher_id" required></select></label>
+            <div class="actions span-12 form-actions"><button class="btn" type="submit">Add Subject</button></div>
+          </form>
+        </section>
+
+        <section class="card span-12 table-card">
+          <h3>Students</h3>
+          <div class="table-wrap">
+            <table id="studentsTable">
+              <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Course</th><th>Division</th><th>Roll No</th><th>Year</th><th>Semester</th><th>Actions</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card span-12 table-card">
+          <h3>Teachers</h3>
+          <div class="table-wrap">
+            <table id="teachersTable">
+              <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Subject Assigned</th><th>Actions</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card span-12 table-card">
+          <h3>Subjects</h3>
+          <div class="table-wrap">
+            <table id="subjectsTable">
+              <thead><tr><th>Subject</th><th>Teacher</th><th>Total Lectures</th><th>Actions</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
